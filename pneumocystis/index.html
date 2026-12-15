@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Pneumocystis jirovecii — Lungemedisinsk avdeling, St. Olavs hospital</title>
+<style>
+  :root {
+    --blå: #1a3a5c;
+    --mellomblå: #2563a8;
+    --lyseblå: #dbeafe;
+    --grønn: #166534;
+    --lysgrønn: #dcfce7;
+    --rød: #991b1b;
+    --lysrød: #fee2e2;
+    --gul: #92400e;
+    --lysgul: #fef3c7;
+    --grå: #374151;
+    --lysgrå: #f3f4f6;
+    --kant: #e5e7eb;
+    --lilla: #5b21b6;
+    --lyslilla: #ede9fe;
+    --teal: #0f766e;
+    --lysteal: #ccfbf1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--grå); background: #f8fafc; line-height: 1.6; }
+
+  /* HEADER */
+  header { background: var(--blå); color: white; padding: 2rem 1.5rem 1.5rem; }
+  .breadcrumb { font-size: 0.82rem; opacity: 0.75; margin-bottom: 0.5rem; }
+  .breadcrumb a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  header h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 0.4rem; }
+  header .sub { font-size: 0.95rem; opacity: 0.85; }
+  .badges { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; font-size: 0.78rem; padding: 0.2rem 0.75rem; }
+
+  /* NAV */
+  nav { background: var(--mellomblå); display: flex; flex-wrap: wrap; }
+  nav a { color: white; text-decoration: none; padding: 0.6rem 0.9rem; font-size: 0.83rem; opacity: 0.85; transition: background 0.15s; }
+  nav a:hover { background: rgba(255,255,255,0.15); opacity: 1; }
+
+  /* KI-VARSEL */
+  .ki-varsel { color: #b42318; background: #fef3f2; border-left: 4px solid #d92d20; border-radius: 4px; padding: 6px 10px; margin: 6px 0 10px; font-size: 14px; font-weight: 600; }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  section { margin-bottom: 2.5rem; }
+  h2 { font-size: 1.2rem; color: var(--blå); font-weight: 700; border-bottom: 2px solid var(--mellomblå); padding-bottom: 0.4rem; margin-bottom: 1rem; }
+  h3 { font-size: 0.98rem; font-weight: 700; color: var(--blå); margin: 1.1rem 0 0.4rem; }
+  p { margin-bottom: 0.6rem; font-size: 0.93rem; }
+  ul { padding-left: 1.4rem; margin-bottom: 0.6rem; font-size: 0.93rem; }
+  li { margin-bottom: 0.25rem; }
+  a { color: var(--mellomblå); }
+
+  /* BOKSTYPER */
+  .advarsel { background: var(--lysrød); border-left: 4px solid #dc2626; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .info { background: var(--lyseblå); border-left: 4px solid var(--mellomblå); border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .ok { background: var(--lysgrønn); border-left: 4px solid #16a34a; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .obs { background: var(--lysgul); border-left: 4px solid #d97706; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+
+  /* KORTGRID */
+  .kortgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+  .kort { background: white; border: 1px solid var(--kant); border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-size: 0.91rem; }
+  .kort-tittel { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--kant); padding-bottom: 0.35rem; }
+  .kt-blå .kort-tittel { color: var(--mellomblå); }
+  .kt-grønn .kort-tittel { color: var(--grønn); }
+  .kt-lilla .kort-tittel { color: var(--lilla); }
+  .kt-teal .kort-tittel { color: var(--teal); }
+  .kt-rød .kort-tittel { color: var(--rød); }
+
+  /* FANER */
+  .fanerekke { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0; border-bottom: 2px solid var(--kant); }
+  .fane { background: var(--lysgrå); border: 1px solid var(--kant); border-bottom: none; border-radius: 6px 6px 0 0; padding: 0.5rem 1rem; cursor: pointer; font-size: 0.84rem; font-weight: 600; color: var(--grå); transition: all 0.15s; }
+  .fane.aktiv { background: var(--mellomblå); color: white; border-color: var(--mellomblå); }
+  .faneinnhold { display: none; background: white; border: 1px solid var(--kant); border-top: none; border-radius: 0 0 8px 8px; padding: 1.2rem; margin-bottom: 1rem; }
+  .faneinnhold.aktiv { display: block; }
+
+  /* TABELL */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 1rem; }
+  table { border-collapse: collapse; width: 100%; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.07); font-size: 0.87rem; }
+  th { background: var(--blå); color: white; text-align: left; padding: 0.6rem 0.85rem; }
+  td { padding: 0.55rem 0.85rem; border-bottom: 1px solid var(--kant); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  .lm { font-weight: 600; color: var(--blå); white-space: nowrap; }
+
+  /* ALGORITME */
+  .algo { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 1rem; }
+  .trinn { display: flex; align-items: stretch; }
+  .tnum { background: var(--mellomblå); color: white; font-weight: 700; min-width: 2.4rem; display: flex; align-items: center; justify-content: center; border-radius: 6px 0 0 6px; font-size: 0.95rem; }
+  .tboks { background: white; border: 1px solid var(--kant); border-left: none; padding: 0.85rem 1rem; flex: 1; border-radius: 0 6px 6px 0; font-size: 0.91rem; }
+  .tboks h3 { margin-top: 0; color: var(--mellomblå); font-size: 0.95rem; }
+  .pil { text-align: center; color: #94a3b8; font-size: 1.1rem; line-height: 1.2; }
+
+  /* FOOTER */
+  footer { background: var(--blå); color: rgba(255,255,255,0.75); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+  footer a { color: rgba(255,255,255,0.9); }
+
+  /* KILDELENKER */
+  .kilderad { font-size: 0.85rem; margin: 0 0 0.9rem; padding: 0.4rem 0.7rem; background: #f3f6fa; border-left: 3px solid var(--mellomblå); border-radius: 3px; }
+  .kilderad a { color: var(--mellomblå); text-decoration: none; margin-right: 0.15rem; }
+  .kilderad a:hover { text-decoration: underline; }
+  .kref { font-size: 0.75rem; vertical-align: super; color: var(--mellomblå); font-weight: 600; white-space: nowrap; }
+
+  @media (max-width:600px) {
+    header h1 { font-size: 1.25rem; }
+    nav a { padding: 0.5rem 0.6rem; font-size: 0.78rem; }
+    .kortgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<nav class="gn" aria-label="Fagressurser"><style>
+.gn{background:#0f2535;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1}
+.gn ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1180px;display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+.gn li{margin:0;display:flex;align-items:stretch}
+.gn a{display:flex;align-items:center;padding:9px 13px;color:#9bb8cc;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.gn a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.gn a[aria-current="page"]{color:#fff;font-weight:700;border-bottom-color:#7fb6dd;background:rgba(255,255,255,.04)}
+.gn a[aria-current="section"]{color:#dce9f2;font-weight:600;border-bottom-color:#4a90c4}
+.gn .sep{display:flex;align-items:center;padding:0 2px;color:#2a4a60;font-size:18px;user-select:none}
+.gn .sub{font-size:13px;padding:9px 11px}
+.gn a[aria-current="page"].sub{color:#fff;background:#1a3a5c;border-bottom-color:#7fb6dd;border-radius:4px 4px 0 0}
+@media print{.gn{display:none}}
+</style><ul><li><a href="https://holeira.github.io/Fagressurser/" >Fagressurser</a></li><li><a href="https://holeira.github.io/Lungekreft/" >Lungekreft</a></li><li><a href="https://holeira.github.io/Lungeinfeksjoner/" aria-current="section">Lungeinfeksjoner</a></li><li class="sep" aria-hidden="true">›</li><li><a href="https://holeira.github.io/Lungeinfeksjoner/pneumocystis/" class="sub" aria-current="page">Pneumocystis</a></li><li><a href="https://holeira.github.io/ILD/" >ILD</a></li></ul></nav>
+
+<header>
+  <div class="breadcrumb"><a href="../">← Lungeinfeksjoner</a></div>
+  <h1>Pneumocystis jirovecii (PJP)</h1>
+  <p class="ki-varsel" role="note">⚠ Laget med hjelp av KI. Vurder kvaliteten og påliteligheten til innholdet før du bruker det. Kontroller ved å sjekke kildene.</p>
+  <div class="sub">Mikrobiologisk diagnostikk, tolkning av PCR og lokal behandlings- og profylaksepraksis</div>
+  <div class="badges">
+    <span class="badge">Metodebok v1.2 (19.04.2024)</span>
+    <span class="badge">St. Olavs EQS 49406 (gyldig til 09.08.2027)</span>
+    <span class="badge">Helsedirektoratet</span>
+    <span class="badge">Oppdatert des 2026</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#indikasjon">Indikasjon</a>
+  <a href="#prove">Prøvemateriale</a>
+  <a href="#analyser">Analyser</a>
+  <a href="#tolkning">Tolkning</a>
+  <a href="#klinikk">Klinisk grunnlag</a>
+  <a href="#behandling">Behandling</a>
+  <a href="#profylakse">Profylakse</a>
+  <a href="#avvik">Avvik</a>
+  <a href="#kilder">Kilder</a>
+</nav>
+
+<div class="container">
+
+<section id="indikasjon">
+  <h2>Indikasjon for prøvetaking</h2>
+  <div class="kilderad"><strong>Kilde:</strong> [1] Metodebok</div>
+  <p>Mistanke om pneumoni hos pasient med immunsvikt: hiv, hematologisk malign sykdom, organtransplanterte og andre som får immunsuppressiv behandling, inkludert biologiske legemidler.</p>
+  <div class="info">Etter at effektiv hiv-behandling kom, har forekomsten hos hiv-pasienter falt betydelig. De senere år ser det ut til at flest tilfeller finnes hos andre grupper immunsupprimerte pasienter [1].</div>
+</section>
+
+<section id="prove">
+  <h2>Prøvemateriale</h2>
+  <div class="kilderad"><strong>Kilder:</strong> [1] Metodebok &nbsp;·&nbsp; [2] St. Olavs EQS 49406</div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Materiale</th><th>Vurdering</th></tr>
+    <tr><td class="lm">Bronkialskyllevæske (BAL)</td><td>Best egnet prøvemateriale [1]. Bedre enn ekspektorat og indusert sputum [2]</td></tr>
+    <tr><td class="lm">Indusert sputum</td><td>Alternativ til BAL [1]</td></tr>
+    <tr><td class="lm">Pleuravæske, lungebiopsi, lungeautopsi</td><td>Aktuelt i enkelte tilfeller [1]. Lungebiopsi er best [2]; transbronkial biopsi: sensitivitet 95–100 % [2]</td></tr>
+    <tr><td class="lm">Ekspektorat, munnskyllevann</td><td>DNA kan påvises, men med betydelig lavere sensitivitet. Kan ikke brukes til immunfluorescens [1]. Øvre luftveismateriale er uegnet [2]</td></tr>
+  </table></div>
+</section>
+
+<section id="analyser">
+  <h2>Analyser</h2>
+  <div class="kilderad"><strong>Kilder:</strong> [1] Metodebok &nbsp;·&nbsp; [2] St. Olavs EQS 49406</div>
+  <div class="kortgrid">
+    <div class="kort kt-blå"><div class="kort-tittel">1. PCR (primæranalyse)</div>
+      P. jirovecii DNA. Svært sensitiv; svake positive funn kan være kolonisering. Ved positivt svar gjøres semikvantitativ vurdering av DNA-mengde [1].</div>
+    <div class="kort kt-teal"><div class="kort-tittel">2. Immunfluorescens</div>
+      Utføres i tillegg ved moderat til sterkt positiv PCR [1]. Krever BAL eller tilsvarende materiale, ikke ekspektorat eller munnskyll [1].</div>
+    <div class="kort kt-lilla"><div class="kort-tittel">Tall for BAL-PCR [2]</div>
+      Ved hiv: sensitivitet 90–99 %, spesifisitet 90–100 %. Mindre spesifikk ved non-hiv. Profylakse reduserer sensitiviteten.</div>
+    <div class="kort kt-grønn"><div class="kort-tittel">β-D-glukan i serum [2]</div>
+      Analyseres ved OUS Rikshospitalet. Uspesifikk; best brukt ved hiv.</div>
+  </div>
+</section>
+
+<section id="tolkning">
+  <h2>Tolkning av PCR og immunfluorescens</h2>
+  <div class="kilderad"><strong>Kilde:</strong> [1] Metodebok. Funn skal alltid sammenholdes med klinikk og radiologi.</div>
+  <div class="tbl-wrap"><table>
+    <tr><th>P. jirovecii DNA (PCR)</th><th>Immunfluorescens</th><th>Tolkning</th></tr>
+    <tr><td class="lm">Sterkt positiv</td><td>Positiv eller negativ</td><td>PJP overveiende sannsynlig</td></tr>
+    <tr><td class="lm">Moderat positiv</td><td>Positiv</td><td>PJP overveiende sannsynlig. Sammenholdes med klinikk og radiologi</td></tr>
+    <tr><td class="lm">Moderat positiv</td><td>Negativ</td><td>PJP mulig. Sammenholdes med klinikk og radiologi. Behandling bør overveies hos immunsupprimert pasient</td></tr>
+    <tr><td class="lm">Svakt positiv</td><td>(ikke aktuelt)</td><td>Klinisk betydning usikker; mulig kolonisering. Behandling kan overveies hos immunsupprimert pasient</td></tr>
+  </table></div>
+  <div class="info"><strong>Semikvantitativ PCR ved non-hiv (lokal prosedyre):</strong> Ct ≤ 36 i BAL taler for infeksjon (Grønseth 2021) [2]. Metodeboka oppgir kategoriene sterk/moderat/svak uten Ct-grenser; Ct-verdiene må tolkes etter det lokale laboratoriets kalibrering.</div>
+</section>
+
+<section id="klinikk">
+  <h2>Klinisk grunnlag</h2>
+  <div class="kilderad"><strong>Kilde:</strong> [2] St. Olavs EQS 49406</div>
+  <ul>
+    <li><strong>Risiko:</strong> hiv med CD4 &lt; 200 (eller &lt; 100 tross virussuppresjon); prednisolon ≥ 20 mg/d i ≥ 1 måned; akutt leukemi, KLL, non-Hodgkin-lymfom, lunge-/hjerte-lungetransplantasjon; PAN, GPA, poly-/dermatomyositt; hypogammaglobulinemi, SCID, primær CD4-lymfopeni.</li>
+    <li><strong>Rtg:</strong> diffuse interstitielle infiltrater fra hilus; alle mønstre kan forekomme, også normal røntgen thorax.</li>
+    <li><strong>CT:</strong> ground-glass er vanlig; normal CT gjør PCP lite sannsynlig.</li>
+  </ul>
+</section>
+
+<section id="behandling">
+  <h2>Behandling (lokal prosedyre)</h2>
+  <div class="kilderad"><strong>Kilder:</strong> [2] St. Olavs EQS 49406 &nbsp;·&nbsp; [3] Helsedirektoratet</div>
+  <h3>Førstevalg: trimetoprim-sulfametoksazol (TMS), 21 dager</h3>
+  <ul>
+    <li>Trimetoprim 15–20 mg/kg/d fordelt på 3–4 doser. Lavere dose (10–12 mg/kg/d) kan være like effektiv med færre bivirkninger.</li>
+    <li><strong>PaO₂ &gt; 8,0 kPa:</strong> TMS 4 tbl × 3–4.</li>
+    <li><strong>PaO₂ &lt; 8,0 kPa:</strong> TMS iv 4 ampuller × 4 (&lt; 50 kg: 3 ampuller × 4).</li>
+  </ul>
+  <h3>Alternativer</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Regime</th><th>Merknad</th></tr>
+    <tr><td class="lm">Dapson 100 mg × 1 + trimetoprim 5 mg/kg × 3</td><td>Kontroller G6PD først. Kryssallergi dapson/sulfa ca. 7 %</td></tr>
+    <tr><td class="lm">Klindamycin 450 mg × 4 / 600 mg × 3 + primakin 30 mg × 1</td><td>Kontroller G6PD først</td></tr>
+    <tr><td class="lm">Atovakvon 750 mg × 2 til fettrik mat</td><td>Kun ved PaO₂ &gt; 12,4 kPa</td></tr>
+    <tr><td class="lm">Pentamidin iv 4 mg/kg × 1 over ≥ 60 min</td><td>Ikke ved GFR &lt; 60 eller pankreatitt; kan brukes ved alvorlig PCP. Bivirkninger: nyresvikt, pankreatitt, hypo-/hyperglykemi, torsade de pointes</td></tr>
+  </table></div>
+  <h3>TMS ved nedsatt nyrefunksjon</h3>
+  <ul>
+    <li>GFR &gt; 30: full dose.</li>
+    <li>GFR 15–30: full dose i 48–72 t, deretter halv døgndose.</li>
+    <li>GFR &lt; 15: full dose (3,75–5 mg/kg) hver 48. time, eller halv dose hver 24. time.</li>
+  </ul>
+  <h3>Adjuvant steroid</h3>
+  <div class="obs"><strong>Terskelen er ulik i kildene.</strong> Lokal prosedyre: PaO₂ &lt; 9,3 kPa (70 mmHg) [2]. Helsedirektoratet: PaO₂ &lt; 8 kPa [3]. Prednisolon 40 mg × 2 i 5 dager, 40 mg × 1 i 5 dager, 20 mg × 1 i 11 dager; start innen 72 t etter PCP-antibiotika. Metylprednisolon iv: ¾ av prednisolondosen [2].</div>
+  <h3>Bivirkninger og interaksjoner [2]</h3>
+  <ul>
+    <li>Benmargssuppresjon: leukovorin eller G-CSF. Moderat utslett: antihistamin.</li>
+    <li>TMS og ACE-hemmer: hyperkalemi. TMS og warfarin: økt INR (vurder midlertidig Klexane).</li>
+    <li>Gravide: folinsyre; unngå trimetoprim i 1. trimester; risiko for kjerneikterus med TMS siste trimester.</li>
+  </ul>
+</section>
+
+<section id="profylakse">
+  <h2>Profylakse (lokal prosedyre)</h2>
+  <div class="kilderad"><strong>Kilde:</strong> [2] St. Olavs EQS 49406</div>
+  <h3>Primærprofylakse: TMS 1 tbl daglig, vurderes ved</h3>
+  <ul>
+    <li>CD4 &lt; 200 eller &lt; 14 %; primær immunsvikt (SCID, CD4-lymfopeni, hyper-IgM).</li>
+    <li>ALL under kjemoterapi; fludarabin/kladribin alene; temozolomid sammen med steroider eller strålebehandling.</li>
+    <li>Benmargs-/organtransplantasjon: 6–12 måneder etter transplantasjon og ved intensivert immunsuppresjon.</li>
+    <li>Prednisolon ≥ 20 mg sammen med annen immunsuppresjon.</li>
+    <li>Anti-CD52-antistoff til CD4 &gt; 200 i 2 måneder; PI3K- eller BTK-hemmere.</li>
+  </ul>
+  <h3>Alternativer til TMS</h3>
+  <ul>
+    <li>Dapson 100 mg × 1.</li>
+    <li>Dapson 50 mg × 1 + pyrimetamin 50 mg ukentlig + leukovorin 25 mg ukentlig.</li>
+    <li>Pentamidin inhalasjon 300 mg månedlig (Respigard II).</li>
+    <li>Atovakvon 1500 mg × 1.</li>
+  </ul>
+  <h3>Sekundærprofylakse: TMS 1 tbl daglig</h3>
+  <ul>
+    <li><strong>Hiv:</strong> til CD4 &gt; 200 ved to målinger over 3 måneder, eller CD4 &gt; 100 med full virussuppresjon.</li>
+    <li><strong>Non-hiv:</strong> så lenge pasienten er immunsupprimert.</li>
+  </ul>
+</section>
+
+<section id="avvik">
+  <h2>Avvik og forbehold</h2>
+  <div class="obs">
+    <ul>
+      <li>Steroidterskel: 9,3 kPa lokalt mot 8 kPa hos Helsedirektoratet. Ikke avgjort her.</li>
+      <li>Metodebok gir ingen Ct-grenser; Ct ≤ 36 kommer fra lokal prosedyre og Grønseth 2021.</li>
+      <li>EQS 49406 er en intern prosedyre med revisjonsfrist 09.08.2027. Sjekk alltid gjeldende versjon i EQS.</li>
+      <li>Siden bygger på de to dokumentene over og er ikke gjennomgått mot primærlitteraturen. UpToDate-lenkene i Metodebok er ikke lest.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="kilder">
+  <h2>Kilder</h2>
+  <ol style="padding-left:1.4rem;font-size:0.93rem">
+    <li>Brukerhåndbok i medisinsk mikrobiologi (Metodebok): <a href="https://metodebok.no/emne/vfnpiXdD/pneumocystis-jirovecii/brukerh%C3%A5ndbok-i-medisinsk-mikrobiologi" target="_blank" rel="noopener">Pneumocystis jirovecii</a>, versjon 1.2, publisert 19.04.2024.</li>
+    <li>St. Olavs hospital, EQS ID 49406: Infeksjonssykdommer – Pneumocystis pneumoni hos voksne. Harald Otto Steinum og Raisa Katariina Hannula. Gyldig fra 09.08.2024, v1.0. Intern prosedyre.</li>
+    <li><a href="https://www.helsedirektoratet.no/retningslinjer/antibiotika-i-sykehus" target="_blank" rel="noopener">Helsedirektoratet: Antibiotika i sykehus</a> (PJP).</li>
+  </ol>
+</section>
+
+</div>
+
+<footer>
+  Utarbeidet ved Lungemedisinsk avdeling, St. Olavs hospital, Trondheim &nbsp;|&nbsp;
+  Basert på Metodebok · St. Olavs EQS 49406 · Helsedirektoratet &nbsp;|&nbsp; Desember 2026<br>
+  <a href="../">← Lungeinfeksjoner</a>
+</footer>
+</body>
+</html>

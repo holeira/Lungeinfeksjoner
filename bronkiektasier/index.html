@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Bronkiektasier — Lungemedisinsk avdeling, St. Olavs hospital</title>
+<style>
+  :root {
+    --blå: #1a3a5c;
+    --mellomblå: #2563a8;
+    --lyseblå: #dbeafe;
+    --grønn: #166534;
+    --lysgrønn: #dcfce7;
+    --rød: #991b1b;
+    --lysrød: #fee2e2;
+    --gul: #92400e;
+    --lysgul: #fef3c7;
+    --grå: #374151;
+    --lysgrå: #f3f4f6;
+    --kant: #e5e7eb;
+    --lilla: #5b21b6;
+    --lyslilla: #ede9fe;
+    --teal: #0f766e;
+    --lysteal: #ccfbf1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--grå); background: #f8fafc; line-height: 1.6; }
+
+  /* HEADER */
+  header { background: var(--blå); color: white; padding: 2rem 1.5rem 1.5rem; }
+  .breadcrumb { font-size: 0.82rem; opacity: 0.75; margin-bottom: 0.5rem; }
+  .breadcrumb a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  header h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 0.4rem; }
+  header .sub { font-size: 0.95rem; opacity: 0.85; }
+  .badges { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; font-size: 0.78rem; padding: 0.2rem 0.75rem; }
+
+  /* NAV */
+  nav { background: var(--mellomblå); display: flex; flex-wrap: wrap; }
+  nav a { color: white; text-decoration: none; padding: 0.6rem 0.9rem; font-size: 0.83rem; opacity: 0.85; transition: background 0.15s; }
+  nav a:hover { background: rgba(255,255,255,0.15); opacity: 1; }
+
+  /* KI-VARSEL */
+  .ki-varsel { color: #b42318; background: #fef3f2; border-left: 4px solid #d92d20; border-radius: 4px; padding: 6px 10px; margin: 6px 0 10px; font-size: 14px; font-weight: 600; }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  section { margin-bottom: 2.5rem; }
+  h2 { font-size: 1.2rem; color: var(--blå); font-weight: 700; border-bottom: 2px solid var(--mellomblå); padding-bottom: 0.4rem; margin-bottom: 1rem; }
+  h3 { font-size: 0.98rem; font-weight: 700; color: var(--blå); margin: 1.1rem 0 0.4rem; }
+  p { margin-bottom: 0.6rem; font-size: 0.93rem; }
+  ul { padding-left: 1.4rem; margin-bottom: 0.6rem; font-size: 0.93rem; }
+  li { margin-bottom: 0.25rem; }
+  a { color: var(--mellomblå); }
+
+  /* BOKSTYPER */
+  .advarsel { background: var(--lysrød); border-left: 4px solid #dc2626; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .info { background: var(--lyseblå); border-left: 4px solid var(--mellomblå); border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .ok { background: var(--lysgrønn); border-left: 4px solid #16a34a; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .obs { background: var(--lysgul); border-left: 4px solid #d97706; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+
+  /* KORTGRID */
+  .kortgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+  .kort { background: white; border: 1px solid var(--kant); border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-size: 0.91rem; }
+  .kort-tittel { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--kant); padding-bottom: 0.35rem; }
+  .kt-blå .kort-tittel { color: var(--mellomblå); }
+  .kt-grønn .kort-tittel { color: var(--grønn); }
+  .kt-lilla .kort-tittel { color: var(--lilla); }
+  .kt-teal .kort-tittel { color: var(--teal); }
+  .kt-rød .kort-tittel { color: var(--rød); }
+
+  /* FANER */
+  .fanerekke { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0; border-bottom: 2px solid var(--kant); }
+  .fane { background: var(--lysgrå); border: 1px solid var(--kant); border-bottom: none; border-radius: 6px 6px 0 0; padding: 0.5rem 1rem; cursor: pointer; font-size: 0.84rem; font-weight: 600; color: var(--grå); transition: all 0.15s; }
+  .fane.aktiv { background: var(--mellomblå); color: white; border-color: var(--mellomblå); }
+  .faneinnhold { display: none; background: white; border: 1px solid var(--kant); border-top: none; border-radius: 0 0 8px 8px; padding: 1.2rem; margin-bottom: 1rem; }
+  .faneinnhold.aktiv { display: block; }
+
+  /* TABELL */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 1rem; }
+  table { border-collapse: collapse; width: 100%; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.07); font-size: 0.87rem; }
+  th { background: var(--blå); color: white; text-align: left; padding: 0.6rem 0.85rem; }
+  td { padding: 0.55rem 0.85rem; border-bottom: 1px solid var(--kant); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  .lm { font-weight: 600; color: var(--blå); white-space: nowrap; }
+
+  /* ALGORITME */
+  .algo { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 1rem; }
+  .trinn { display: flex; align-items: stretch; }
+  .tnum { background: var(--mellomblå); color: white; font-weight: 700; min-width: 2.4rem; display: flex; align-items: center; justify-content: center; border-radius: 6px 0 0 6px; font-size: 0.95rem; }
+  .tboks { background: white; border: 1px solid var(--kant); border-left: none; padding: 0.85rem 1rem; flex: 1; border-radius: 0 6px 6px 0; font-size: 0.91rem; }
+  .tboks h3 { margin-top: 0; color: var(--mellomblå); font-size: 0.95rem; }
+  .pil { text-align: center; color: #94a3b8; font-size: 1.1rem; line-height: 1.2; }
+
+  /* FOOTER */
+  footer { background: var(--blå); color: rgba(255,255,255,0.75); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+  footer a { color: rgba(255,255,255,0.9); }
+
+  /* KILDELENKER */
+  .kilderad { font-size: 0.85rem; margin: 0 0 0.9rem; padding: 0.4rem 0.7rem; background: #f3f6fa; border-left: 3px solid var(--mellomblå); border-radius: 3px; }
+  .kilderad a { color: var(--mellomblå); text-decoration: none; margin-right: 0.15rem; }
+  .kilderad a:hover { text-decoration: underline; }
+  .kref { font-size: 0.75rem; vertical-align: super; color: var(--mellomblå); font-weight: 600; white-space: nowrap; }
+
+  @media (max-width:600px) {
+    header h1 { font-size: 1.25rem; }
+    nav a { padding: 0.5rem 0.6rem; font-size: 0.78rem; }
+    .kortgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<nav class="gn" aria-label="Fagressurser"><style>
+.gn{background:#0f2535;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1}
+.gn ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1180px;display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+.gn li{margin:0;display:flex;align-items:stretch}
+.gn a{display:flex;align-items:center;padding:9px 13px;color:#9bb8cc;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.gn a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.gn a[aria-current="page"]{color:#fff;font-weight:700;border-bottom-color:#7fb6dd;background:rgba(255,255,255,.04)}
+.gn a[aria-current="section"]{color:#dce9f2;font-weight:600;border-bottom-color:#4a90c4}
+.gn .sep{display:flex;align-items:center;padding:0 2px;color:#2a4a60;font-size:18px;user-select:none}
+.gn .sub{font-size:13px;padding:9px 11px}
+.gn a[aria-current="page"].sub{color:#fff;background:#1a3a5c;border-bottom-color:#7fb6dd;border-radius:4px 4px 0 0}
+@media print{.gn{display:none}}
+</style><ul><li><a href="https://holeira.github.io/Fagressurser/" >Fagressurser</a></li><li><a href="https://holeira.github.io/Lungekreft/" >Lungekreft</a></li><li><a href="https://holeira.github.io/Lungeinfeksjoner/" aria-current="section">Lungeinfeksjoner</a></li><li class="sep" aria-hidden="true">›</li><li><a href="https://holeira.github.io/Lungeinfeksjoner/bronkiektasier/" class="sub" aria-current="page">Bronkiektasier</a></li><li><a href="https://holeira.github.io/ILD/" >ILD</a></li></ul></nav>
+<header>
+  <div class="breadcrumb"><a href="../">← Lungeinfeksjoner</a></div>
+  <h1>Bronkiektasier (ikke-CF)</h1>
+  <p class="ki-varsel" role="note">⚠ Laget med hjelp av KI. Vurder kvaliteten og påliteligheten til innholdet før du bruker det. Kontroller ved å sjekke kildene.</p>
+  <div class="sub">Utredning, forebyggende behandling, forverrelser og oppfølging hos voksne. Klinisk referanse for norske lungeleger</div>
+  <div class="badges">
+    <span class="badge">ERS 2025 (Chalmers)</span>
+    <span class="badge">NFL Kvalitetsutvalg: BTS 2019 og BTS makrolider 2020</span>
+    <span class="badge">DLS 2021</span>
+    <span class="badge">Midlertidig plassert under Lungeinfeksjoner</span>
+    <span class="badge">Oppdatert des 2026</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#oversikt">Oversikt</a>
+  <a href="#utredning">Utredning</a>
+  <a href="#behandling">Forebyggende behandling</a>
+  <a href="#forverrelse">Forverrelse</a>
+  <a href="#progresjon">Forverring over tid</a>
+  <a href="#oppfolging">Oppfølging</a>
+  <a href="#norsk">Norske vurderinger og avvik</a>
+  <a href="#kilder">Kilder</a>
+</nav>
+
+<div class="container">
+
+<section id="oversikt">
+  <h2>Oversikt</h2>
+  <div class="kilderad"><strong>Kilder:</strong> [1] <a href="https://doi.org/10.1183/13993003.01126-2025" target="_blank" rel="noopener">Chalmers, ERS 2025</a> &nbsp;·&nbsp; [6] <a href="https://lungemedicin.dk/bronkiektasier/" target="_blank" rel="noopener">DLS 2021</a> &nbsp;·&nbsp; [7] <a href="https://www.ema.europa.eu/en/medicines/human/EPAR/brinsupri" target="_blank" rel="noopener">EMA Brinsupri</a></div>
+  <div class="info">
+    <strong>Bronkiektasi er en radiologisk diagnose med klinisk syndrom:</strong> varig utvidelse av bronkiene på CT thorax sammen med karakteristiske symptomer (hoste, slimproduksjon og residiverende infeksjoner).<span class="kref">[1]</span> Ved HRCT er kriteriene at bronkus er videre enn tilhørende arterie, og at den ikke smalner av over mer enn 2 cm og/eller kan følges til under 2 cm fra pleura.<span class="kref">[6]</span> Behandlingens mål er bedre livskvalitet og symptomer, og færre forverrelser og mindre sykdomsprogresjon.<span class="kref">[1]</span>
+  </div>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">Patofysiologi</div>
+      <ul>
+        <li>«Vicious vortex»: luftveisinflammasjon, nedsatt mukociliær clearance, luftveisinfeksjon og strukturell lungeskade forsterker hverandre<span class="kref">[1]</span></li>
+        <li>Behandlingen rettes mot én eller flere av de fire komponentene<span class="kref">[1]</span></li>
+        <li>Opptil 80 % er kolonisert i stabil fase, oftest med <em>H. influenzae</em>, <em>S. pneumoniae</em>, <em>S. aureus</em> og <em>P. aeruginosa</em><span class="kref">[6]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">Årsaker og forekomst</div>
+      <ul>
+        <li>Kjent årsak mangler hos ca. 40 % i ERS 2025<span class="kref">[1]</span>. DLS oppgir 20–40 % idiopatiske<span class="kref">[6]</span></li>
+        <li>Årsaksspekteret omfatter infeksjon, autoimmun sykdom, allergisk, genetisk og obstruktiv sykdom<span class="kref">[1,6]</span></li>
+        <li>Forekomsten er usikker. DLS oppgir estimat på 53–566 per 100 000<span class="kref">[6]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-grønn">
+      <div class="kort-tittel">Hva er nytt i ERS 2025</div>
+      <ul>
+        <li>Sterke anbefalinger for standardisert årsaksutredning, slimmobilisering, langtids makrolider og inhalasjonsantibiotika ved kronisk <em>P. aeruginosa</em>. I 2017 var disse betingede<span class="kref">[1]</span></li>
+        <li>Individuell risikovurdering erstatter terskelen «≥ 3 forverrelser per år»<span class="kref">[1]</span></li>
+        <li>Ved kronisk <em>P. aeruginosa</em> er makrolider nå førstevalg på linje med inhalasjonsantibiotika<span class="kref">[1]</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="obs">
+    <strong>Evidensgrunnlaget er svakt for mange tiltak.</strong> Flere sterke anbefalinger i ERS 2025 hviler på svært lav eller lav sikkerhet i evidensen, og praksis varierer.<span class="kref">[1]</span> Cystisk fibrose og barn er ikke omfattet. Primær ciliær dyskinesi, ABPA og NTM har egne retningslinjer som skal leses ved siden av (se NTM og aspergillose på <a href="../">hovedsiden</a>).<span class="kref">[1]</span>
+  </div>
+</section>
+
+<section id="utredning">
+  <h2>Utredning</h2>
+  <div class="kilderad"><strong>Kilder:</strong> [1] <a href="https://doi.org/10.1183/13993003.01126-2025" target="_blank" rel="noopener">Chalmers, ERS 2025</a> &nbsp;·&nbsp; [6] <a href="https://lungemedicin.dk/bronkiektasier/" target="_blank" rel="noopener">DLS 2021</a></div>
+  <p>ERS 2025 gir en sterk anbefaling om standardisert testing for underliggende årsak, alvorlighetsgrad, komorbiditet og behandlingsbare trekk.<span class="kref">[1]</span> Vurderingen gjentas ved hvert besøk og ikke bare ved diagnose.<span class="kref">[1]</span></p>
+  <div class="algo">
+    <div class="trinn"><div class="tnum">1</div><div class="tboks"><h3>Bekreft diagnosen</h3>HRCT thorax. Spirometri med reversibilitetstest og eventuelt provokasjonstest, CRP og differensialtelling, og sputumdyrkning med resistens.<span class="kref">[6]</span> Cystisk fibrose følger egne retningslinjer<span class="kref">[1]</span>.</div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">2</div><div class="tboks"><h3>Basistester hos alle nydiagnostiserte</h3>
+      <ul>
+        <li>Serum-immunglobuliner (IgG, IgM og IgA) for immunsvikt, og serumelektroforese</li>
+        <li>Total IgE, Aspergillus-spesifikk IgG og IgE og eosinofile for ABPA</li>
+        <li>NTM: mikroskopi og dyrkning. Ved høy NTM-risiko minst tre sputumprøver eller BAL<span class="kref">[1]</span></li>
+        <li>Sopp- og mykobakteriedyrkning i sputum anbefales også av DLS<span class="kref">[6]</span></li>
+      </ul></div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">3</div><div class="tboks"><h3>Tilleggstester ved spesifikke trekk</h3>
+      <ul>
+        <li><strong>Cystisk fibrose / CFTR-relatert sykdom</strong> (svettetest, CFTR-genetikk): øvrelappsdominans, tidlig debut, kronisk rhinosinusitt, mannlig infertilitet, pankreatitt, <em>P. aeruginosa</em> eller <em>S. aureus</em></li>
+        <li><strong>Primær ciliær dyskinesi</strong> (nasal NO, videomikroskopi av cilier, elektronmikroskopi, genetikk): midtre/nedre lapper, neonatal respirasjonsproblem, situs inversus, våt hoste siden barndom, mannlig infertilitet</li>
+        <li><strong>Alfa-1-antitrypsin:</strong> kun ved basalt emfysem, tidlig KOLS, leversykdom eller uforklart transaminasestigning. Ikke rutinemessig</li>
+        <li><strong>Immunsvikt</strong> (spesifikke antistoffsvar, IgG-subklasser, henvisning til immunolog): residiverende eller alvorlige infeksjoner, debut i barndom/ung voksen alder, diffus bilateral sykdom, immunsuppresjon eller hematologisk malignitet</li>
+        <li><strong>Autoimmun sykdom</strong> (ANA, RF, ANCA, ENA, anti-CCP): systemiske symptomer, kjent autoimmun sykdom, hemoptyse eller tegn til vaskulitt</li>
+        <li><strong>NTM-relatert/obstruktiv sykdom</strong> (bronkoskopi): lokalisert bronkiektasi eller HRCT som tyder på NTM eller obstruksjon<span class="kref">[1]</span></li>
+      </ul></div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">4</div><div class="tboks"><h3>Alvorlighet og risiko</h3>Bronchiectasis Severity Index (BSI) beregnes ved diagnose (tabell under).<span class="kref">[1]</span> Pasienter med økt risiko får tettere oppfølging og lavere terskel for forebyggende behandling.</div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">5</div><div class="tboks"><h3>Komorbiditet og behandlingsbare trekk</h3>Kartlegg hjerte-kar-sykdom og osteoporose, screen for angst og depresjon, og identifiser rhinosinusitt, gastroøsofageal refluks og undervekt.<span class="kref">[1]</span> Vurder behandlingsbyrde i alle beslutninger.</div></div>
+  </div>
+
+  <h3>Høyrisikogrupper</h3>
+  <ul>
+    <li>KOLS, primær ciliær dyskinesi eller revmatoid artritt-assosiert bronkiektasi</li>
+    <li><em>P. aeruginosa</em> eller andre enteriske gramnegative bakterier i luftveiene</li>
+    <li>≥ 2 forverrelser siste år, eller ≥ 1 alvorlig forverrelse (innleggelse eller intravenøs antibiotika)</li>
+    <li>Uttalte daglige symptomer, med store slimmengder og purulent sputum</li>
+    <li>NTM-infeksjon eller ABPA<span class="kref">[1]</span></li>
+  </ul>
+
+  <h3>Bronchiectasis Severity Index (BSI)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Variabel</th><th>Poeng</th></tr></thead>
+      <tbody>
+        <tr><td class="lm">Alder</td><td>&lt; 50 år: 0 · 50–69: 2 · 70–79: 4 · ≥ 80: 6</td></tr>
+        <tr><td class="lm">BMI</td><td>&lt; 18,5: 2 · ≥ 18,5: 0</td></tr>
+        <tr><td class="lm">FEV₁ % av forventet</td><td>&gt; 80: 0 · 50–80: 1 · 30–49: 2 · &lt; 30: 3</td></tr>
+        <tr><td class="lm">Tidligere sykehusinnleggelse</td><td>Nei: 0 · Ja: 5</td></tr>
+        <tr><td class="lm">Forverrelser siste år</td><td>0–2: 0 · ≥ 3: 2</td></tr>
+        <tr><td class="lm">MRC dyspné</td><td>1–3: 0 · 4: 2 · 5: 3</td></tr>
+        <tr><td class="lm">Kolonisering</td><td><em>Pseudomonas</em>: 3 · andre organismer: 1 · ingen: 0</td></tr>
+        <tr><td class="lm">Radiologi</td><td>≥ 3 lapper eller cystisk bronkiektasi: 1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>0–4 poeng gir lav risiko for død og innleggelse, 5–8 intermediær risiko og ≥ 9 høy risiko.<span class="kref">[1]</span> DLS peker på at BSI er det eneste skåringssystemet som er oversatt og validert på dansk, og at det har prediktiv verdi for forverrelser.<span class="kref">[6]</span> Skåren har begrensninger, og frekvente forverrelser, uttalte symptomer, <em>P. aeruginosa</em> og enkelte årsaker bør uansett gi tettere oppfølging.<span class="kref">[1]</span></p>
+
+  <h3>Årsaker, ifølge DLS</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Gruppe</th><th>Eksempler</th></tr></thead>
+      <tbody>
+        <tr><td class="lm">Arvelige og medfødte</td><td>Primær ciliær dyskinesi, alfa-1-antitrypsinmangel, polycystisk nyresykdom, Williams–Campbell, yellow-nail, Marfan</td></tr>
+        <tr><td class="lm">Postinfeksiøse</td><td><em>Klebsiella</em>, <em>S. aureus</em>, <em>M. tuberculosis</em>, <em>Mycoplasma</em>, <em>Bordetella</em>, RSV, adenovirus, HIV</td></tr>
+        <tr><td class="lm">Allergisk</td><td>Allergisk bronkopulmonal aspergillose (ABPA)</td></tr>
+        <tr><td class="lm">Obstruksjon</td><td>Tumor, stenose, hilær lymfeknutekompresjon, fremmedlegeme, mellomlappsyndrom</td></tr>
+        <tr><td class="lm">Immunsvikt</td><td>CVID, IgG-subklassemangel</td></tr>
+        <tr><td class="lm">Autoimmun sykdom</td><td>Revmatoid artritt, Sjögren, ankyloserende spondylitt, IBD, mikroskopisk polyangitt</td></tr>
+        <tr><td class="lm">Andre lungesykdommer</td><td>Astma, KOLS, fibrose (traksjonsbronkiektasi)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Ved rhinosinusitt henvises til ØNH, ved refluksplager vurderes gastroskopi, og trommestikkfingre skal alltid utredes videre.<span class="kref">[6]</span></p>
+</section>
+
+<section id="behandling">
+  <h2>Forebyggende behandling ved stabil sykdom</h2>
+  <div class="kilderad"><strong>Kilder:</strong> [1] <a href="https://doi.org/10.1183/13993003.01126-2025" target="_blank" rel="noopener">Chalmers, ERS 2025</a> &nbsp;·&nbsp; [2] <a href="https://www.legeforeningen.no/foreningsledd/fagmed/norsk-forening-for-lungemedisin/fag/retningslinjer/kvalitetsutvalget/" target="_blank" rel="noopener">NFL Kvalitetsutvalg: BTS bronkiektasier</a> &nbsp;·&nbsp; [3] <a href="https://www.legeforeningen.no/foreningsledd/fagmed/norsk-forening-for-lungemedisin/fag/retningslinjer/kvalitetsutvalget/" target="_blank" rel="noopener">NFL Kvalitetsutvalg: BTS makrolider</a> &nbsp;·&nbsp; [4] <a href="https://thorax.bmj.com/content/74/Suppl_1/1" target="_blank" rel="noopener">BTS 2019</a> &nbsp;·&nbsp; [5] <a href="https://thorax.bmj.com/content/75/5/370" target="_blank" rel="noopener">BTS makrolider 2020</a> &nbsp;·&nbsp; [6] <a href="https://lungemedicin.dk/bronkiektasier/" target="_blank" rel="noopener">DLS 2021</a></div>
+  <div class="info">
+    <strong>Rekkefølge:</strong> Optimaliser først slimmobilisering, årsaksbehandling, behandling av komorbiditet og vaksiner. Langtids antibiotika vurderes deretter hos pasienter med høy forverringsrisiko, og følger prinsippene for antibiotikastyring.<span class="kref">[1]</span> Behandling utover dette er ikke en erstatning for mikrobiologisk testing og målrettet, smalspektret antibiotikabruk.<span class="kref">[3]</span>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Tiltak</th><th>ERS 2025</th><th>Merknader og norske kommentarer</th></tr></thead>
+      <tbody>
+        <tr><td class="lm">Slimmobilisering (ACT)</td><td><strong>Sterk</strong> for, svært lav sikkerhet. Alle bør læres opp<span class="kref">[1]</span></td><td>Best undervist av erfaren respirasjonsfysioterapeut. Ingen teknikk er vist overlegen, så tilpass individuelt. Gjelder også ved tørrhoste med slimplugger på CT. Gjennomgå teknikken jevnlig.<span class="kref">[1]</span> BTS 2019, som NFL har sluttet seg til, anbefaler opplæring hos fysioterapeut og årskontroll hos fysioterapeut ved oppfølging i spesialisthelsetjenesten. Aktiv syklus eller PEP-fløyte er nevnt.<span class="kref">[2]</span></td></tr>
+        <tr><td class="lm">Lungerehabilitering og fysisk aktivitet</td><td><strong>Sterk</strong> for ved dyspné og/eller nedsatt treningskapasitet, svært lav sikkerhet<span class="kref">[1]</span></td><td>Opplæringsdelen bør være bronkiektasispesifikk og ta opp slimmobilisering. Effekten på treningskapasitet er klar, men holder seg i hovedsak ikke ved senere kontroll.<span class="kref">[1]</span> DLS kaller fysisk trening «essensiell».<span class="kref">[6]</span> Ullevål anbefaler trening også som slimmobilisering.<span class="kref">[2]</span></td></tr>
+        <tr><td class="lm">Mukoaktive midler</td><td><strong>Betinget</strong> for når ACT ikke gir symptomkontroll. <strong>Betinget mot</strong> rekombinant DNase<span class="kref">[1]</span></td><td>Velg etter komorbiditet og behandlingsbyrde. Hypertont saltvann kan gi bronkospasme, så bruk testdose og forbehandle med bronkodilatator, særlig ved astma eller alvorlig obstruksjon. Seponer ved manglende nytte etter ca. 3 måneder.<span class="kref">[1]</span> Ullevål bruker NaCl 1 mmol/ml (5,85 %) 4 ml × 1–2 daglig, med spirometri før og etter, og har gått bort fra Mucomyst.<span class="kref">[2]</span> DLS: ingen sikker effekt av mukolytika, men de kan brukes hvis pasienten har nytte.<span class="kref">[6]</span></td></tr>
+        <tr><td class="lm">Langtids makrolider</td><td><strong>Sterk</strong> for ved høy risiko for forverrelse tross standardbehandling, moderat sikkerhet<span class="kref">[1]</span></td><td>Se egen boks under.</td></tr>
+        <tr><td class="lm">Langtids inhalasjonsantibiotika</td><td><strong>Sterk</strong> for ved høy risiko og kronisk <em>P. aeruginosa</em>. <strong>Betinget</strong> for ved andre patogener. Moderat sikkerhet<span class="kref">[1]</span></td><td>Se egen boks under.</td></tr>
+        <tr><td class="lm">Langtids oral antibiotika, ikke-makrolid</td><td><strong>Betinget mot</strong> som førstevalg, svært lav sikkerhet<span class="kref">[1]</span></td><td>Kan vurderes når makrolider er kontraindisert eller virkningsløse og det er klar infeksjon i luftveiskulturer, og ved høy NTM-risiko.<span class="kref">[1]</span></td></tr>
+        <tr><td class="lm">Eradikasjon av ny <em>P. aeruginosa</em></td><td><strong>Betinget</strong> for, svært lav sikkerhet<span class="kref">[1]</span></td><td>Se egen boks under.</td></tr>
+        <tr><td class="lm">Inhalasjonssteroid (ICS)</td><td><strong>Betinget mot</strong> ved bronkiektasi uten astma eller KOLS, lav sikkerhet<span class="kref">[1]</span></td><td>Utred for astma og KOLS. Bronkiektasi endrer ikke indikasjonen for ICS ved astma eller en delmengde av KOLS. Revurder ICS uten klar indikasjon. Det finnes ikke grunnlag for å styre ICS etter eosinofile (ca. 20 % har &gt; 300 celler/µL).<span class="kref">[1]</span> DLS anbefaler ICS ved relevant komorbiditet eller IBD.<span class="kref">[6]</span> BTS 2019 anbefaler ikke rutinemessig ICS (B) eller peroral steroid (D).<span class="kref">[2]</span></td></tr>
+        <tr><td class="lm">Bronkodilatator</td><td>Ikke egen anbefaling</td><td>LABA/SABA kun ved relevant lungemedisinsk komorbiditet, eller før fysioterapi/inhalasjonsantibiotika for å bedre effekten.<span class="kref">[6]</span></td></tr>
+        <tr><td class="lm">Røykeslutt og vaksiner</td><td>Vaksiner mot luftveispatogener regnes som del av optimalisering<span class="kref">[1]</span></td><td>DLS: røykeslutt, influensavaksine årlig, pneumokokkvaksine med ca. 5 års intervall og SARS-CoV-2-vaksine etter algoritme. God hånd- og munnhygiene anbefales selv om evidens mangler.<span class="kref">[6]</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Algoritme for langtids antibiotika (ERS 2025)</h3>
+  <div class="algo">
+    <div class="trinn"><div class="tnum">1</div><div class="tboks"><h3>Optimaliser behandlingen</h3>Slimmobilisering, behandling av underliggende årsaker og komorbiditet, oppdaterte vaksiner.</div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">2</div><div class="tboks"><h3>Identifiser økt risiko for forverrelse</h3>≥ 2 forverrelser per år, eller 1 forverrelse pluss uttalte symptomer, eller ≥ 1 alvorlig forverrelse som krever innleggelse.<span class="kref">[1]</span></div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">3</div><div class="tboks"><h3>Kronisk <em>P. aeruginosa</em>-infeksjon?</h3>
+      <ul>
+        <li><strong>Ja:</strong> langtids makrolid <strong>eller</strong> langtids inhalasjonsantibiotika, etter pasientens ønske og individuell risikovurdering</li>
+        <li><strong>Nei:</strong> langtids makrolid er klart førstevalg</li>
+        <li>NTM utelukkes før makrolid<span class="kref">[1]</span></li>
+      </ul></div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">4</div><div class="tboks"><h3>Respons etter 12 måneder?</h3>
+      <ul>
+        <li><strong>Ja:</strong> fortsett behandlingen</li>
+        <li><strong>Nei, med <em>P. aeruginosa</em>:</strong> fortsett eller bytt til den andre typen</li>
+        <li><strong>Nei, uten <em>P. aeruginosa</em>:</strong> langtids inhalert eller oral ikke-makrolid antibiotika</li>
+        <li>Vurder tidligere ved bivirkninger eller klinisk forverring<span class="kref">[1]</span></li>
+      </ul></div></div>
+  </div>
+
+  <h3>Langtids makrolider: praktisk</h3>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">Effekt (metaanalyse, ERS 2025)</div>
+      <ul>
+        <li>Forverrelsesrate redusert med 52 % (HR 0,48; 95 % KI 0,37–0,62; 4 RCT)</li>
+        <li>Færre pasienter med forverrelse (RR 0,64) og lengre tid til første forverrelse</li>
+        <li>SGRQ bedret med i gjennomsnitt 7,3 poeng<span class="kref">[1]</span></li>
+        <li>Effekten sees også ved <em>P. aeruginosa</em> og uten påvist luftveisinfeksjon<span class="kref">[1]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">Dose</div>
+      <ul>
+        <li><strong>ERS 2025:</strong> azitromycin 250 mg daglig eller 3 ganger i uken, eller 500 mg 3 ganger i uken. Start gjerne på laveste effektive dose<span class="kref">[1]</span></li>
+        <li><strong>DLS:</strong> azitromycin 250–500 mg mandag, onsdag og fredag<span class="kref">[6]</span></li>
+        <li>Erytromycin har vist effekt og er et alternativ, men azitromycin foretrekkes for toleranse og intermitterende dosering<span class="kref">[1,3]</span></li>
+        <li>Optimal dose og varighet er ikke fastlagt. Lengste studier er på 12 måneder<span class="kref">[1]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-rød">
+      <div class="kort-tittel">Før start og oppfølging</div>
+      <ul>
+        <li>Utelukk NTM. Makrolid skal ikke gis som monoterapi ved NTM<span class="kref">[1]</span></li>
+        <li>Screen QT-tid, lever- og nyrefunksjon før start<span class="kref">[1]</span></li>
+        <li>BTS 2020: EKG før start og etter 1 måned. Unngå ved forlenget QTc. Informer om GI-plager og reversibelt hørselstap<span class="kref">[3]</span></li>
+        <li>Mange kontrollerer EKG, elektrolytter og leverprøver 2–3 uker etter start. Optimal strategi er ikke definert<span class="kref">[1]</span></li>
+        <li>Ved tinnitus, hørselstap eller vestibulære plager: seponer<span class="kref">[1]</span></li>
+        <li>Vurder seponering etter 1 år ved manglende nytte, eller ved remisjon, etter samtale om residivrisiko<span class="kref">[1]</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Langtids inhalasjonsantibiotika: praktisk</h3>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">Effekt (18 RCT, ERS 2025)</div>
+      <ul>
+        <li>Forverrelsesrate redusert 20 % (RR 0,80) og alvorlige forverrelser 43 % (RR 0,57)</li>
+        <li>Ingen sikker bedring i symptomskår, og resistens oftere påvist (RR 1,96)</li>
+        <li>Mest data fra pasienter med <em>P. aeruginosa</em><span class="kref">[1]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">Bruk</div>
+      <ul>
+        <li>Gis for en definert periode med formell evaluering. Langtids betyr minst 3 måneder, de fleste data er fra 12 måneder, og mange vurderer effekt etter 1 år<span class="kref">[1]</span></li>
+        <li>Legemiddel og forstøverutstyr hører sammen. Mange tester første dose under tilsyn pga. bronkospasme<span class="kref">[1]</span></li>
+        <li>Kontinuerlig bruk kan gi vedvarende symptomnytte sammenlignet med 1 måned på/1 måned av, uten kjent forskjell i resistens<span class="kref">[1]</span></li>
+        <li>Anbefalt rekkefølge: bronkodilatator, mukoaktiv inhalasjon, slimmobilisering, deretter antibiotika<span class="kref">[1]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-lilla">
+      <div class="kort-tittel">Eksempler på doser (DLS)</div>
+      <ul>
+        <li><strong>Kolistin:</strong> 1–2 mill. IE inhalert 2 ganger daglig</li>
+        <li><strong>Tobramycin:</strong> 300 mg 2 ganger daglig i 4 uker, deretter 4 ukers pause</li>
+        <li><strong>Levofloksacin (Quinsair):</strong> 240 mg 2 ganger daglig i 4 uker, deretter 4 ukers pause. Alternativ ved tobramycinindusert bronkospasme eller alvorlig astma</li>
+        <li><strong>Gentamicin:</strong> 40 mg 2 ganger daglig i 3 dager<span class="kref">[6]</span></li>
+        <li>Ullevål: kolistin er førstevalg ved kronisk <em>P. aeruginosa</em><span class="kref">[2]</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Eradikasjon av ny <em>P. aeruginosa</em></h3>
+  <ul>
+    <li><strong>ERS 2025:</strong> tilby eradikasjon ved ny isolasjon (første gang, eller etter lang tid uten påvisning). Praksis varierer: 2 ukers systemisk kur med ny kultur etterpå, eller tillegg av inhalert antibiotika i 4 uker til 3 måneder. Omtrent 40 % er eradikert etter 12 måneder. Ta sputumkultur etter behandling og ved 1 år, og behandle som kronisk infeksjon hvis eradikasjon ikke lykkes.<span class="kref">[1]</span></li>
+    <li><strong>NFL/Ullevål (BTS 2019):</strong> ciprofloxacin 500–750 mg × 2 i 2 uker (alternativt intravenøs betalaktam mot <em>Pseudomonas</em> pluss aminoglykosid), etterfulgt av 3 måneder nebulisert kolistin eller tobramycin. Ullevål ville starte begge samtidig for å redusere risikoen for rask resistens ved ciprofloxacin alene, og kontrollere en ny sputumprøve før omfattende forsøk.<span class="kref">[2]</span></li>
+    <li><strong>DLS:</strong> konsensus om et forsøk med 14 dagers behandling inkludert bakteriedrepende antibiotikum. Evidens mangler.<span class="kref">[6]</span></li>
+  </ul>
+
+  <div class="obs">
+    <strong>Dosene over er hentet fra retningslinjene og må kontrolleres mot preparatomtale og lokale rutiner før forskrivning.</strong> ERS 2025 angir ingen doser for inhalasjonsantibiotika, så doseeksemplene er DLS sine. Norsk refusjons- og avtalestatus for inhalasjonspreparatene er ikke kontrollert.
+  </div>
+</section>
+
+<section id="forverrelse">
+  <h2>Akutt forverrelse</h2>
+  <div class="kilderad"><strong>Kilder:</strong> [1] <a href="https://doi.org/10.1183/13993003.01126-2025" target="_blank" rel="noopener">Chalmers, ERS 2025</a> &nbsp;·&nbsp; [2] <a href="https://www.legeforeningen.no/foreningsledd/fagmed/norsk-forening-for-lungemedisin/fag/retningslinjer/kvalitetsutvalget/" target="_blank" rel="noopener">NFL Kvalitetsutvalg: BTS bronkiektasier</a> &nbsp;·&nbsp; [6] <a href="https://lungemedicin.dk/bronkiektasier/" target="_blank" rel="noopener">DLS 2021</a></div>
+  <p>Anbefalingene her er en gjengivelse av eksisterende retningslinjer som ERS-panelet har sluttet seg til. Evidensen er i hovedsak ekspertbasert, og sikkerheten er svært lav.<span class="kref">[1]</span></p>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">Definisjon</div>
+      <ul>
+        <li>Forverrelse er en forverring av symptomer ut over normal dag-til-dag-variasjon som krever endret behandling. Kjernesymptomer er endret hoste, slimmengde eller konsistens, purulent sputum, dyspné eller redusert toleranse, tretthet og hemoptyse<span class="kref">[1]</span></li>
+        <li>Alvorlig forverrelse krever sykehusinnleggelse eller intravenøs antibiotika<span class="kref">[1]</span></li>
+        <li>Symptomene kan være subtile. Feber og høy CRP kommer ofte sent<span class="kref">[2]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">Prøver</div>
+      <ul>
+        <li>Sputumprøve til mikrobiologi helst før antibiotika startes</li>
+        <li>Gjenta kulturen ved manglende respons<span class="kref">[1]</span></li>
+        <li>Virustesting er ikke anbefalt rutinemessig, men kan styre behandlingen ved SARS-CoV-2 eller influensa hos innlagte<span class="kref">[1]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-grønn">
+      <div class="kort-tittel">Behandling</div>
+      <ul>
+        <li>Antibiotika styres av tidligere mikrobiologi, lokal resistens og alvorlighet. Standard varighet er 14 dager. Kortere kur kan passe ved mild sykdom, følsomme patogener som <em>S. pneumoniae</em> eller rask normalisering<span class="kref">[1]</span></li>
+        <li>Slimmobilisering opprettholdes eller intensiveres<span class="kref">[1,2]</span></li>
+        <li>Utvalgte pasienter med selvbehandlingsplan kan starte antibiotika hjemme<span class="kref">[1]</span></li>
+        <li>Manglende respons på peroral behandling eller tegn til alvorlig forverrelse krever ny vurdering for intravenøs behandling eller innleggelse<span class="kref">[1]</span></li>
+      </ul>
+    </div>
+  </div>
+  <h3>Antibiotikavalg (DLS)</h3>
+  <ul>
+    <li>Følg lokal antibiotikainstruks og dyrkningsfunn. Empirisk behandling må alltid dekke <em>H. influenzae</em>: amoksicillin, amoksicillin med klavulansyre eller pivmecillinam, i 14 dager.<span class="kref">[6]</span></li>
+    <li>Ved nyoppdaget <em>Pseudomonas</em> er et eksempel på empirisk behandling piperacillin-tazobaktam 4 g × 4 sammen med ciprofloksacin 500–750 mg × 2, justert etter resistensmønster.<span class="kref">[6]</span></li>
+    <li>Ved manglende effekt kan måneder med inhalert kolistin eller tobramycin følge etterpå.<span class="kref">[6]</span></li>
+    <li>Ullevål bemerker at deres valg av preparat og dosering ved akutt forverrelse avviker fra BTS 2019, og viser til egne retningslinjer for CF og PCD.<span class="kref">[2]</span></li>
+  </ul>
+  <div class="ok">
+    Etter en forverrelse bør pasienten vurderes for risiko for nye forverrelser, og forebyggende behandling iverksettes ved behov (se forrige kapittel).<span class="kref">[1]</span>
+  </div>
+</section>
+
+<section id="progresjon">
+  <h2>Pasient som forverres over tid</h2>
+  <div class="kilderad"><strong>Kilder:</strong> [1] <a href="https://doi.org/10.1183/13993003.01126-2025" target="_blank" rel="noopener">Chalmers, ERS 2025</a> &nbsp;·&nbsp; [6] <a href="https://lungemedicin.dk/bronkiektasier/" target="_blank" rel="noopener">DLS 2021</a> &nbsp;·&nbsp; [7] <a href="https://www.ema.europa.eu/en/medicines/human/EPAR/brinsupri" target="_blank" rel="noopener">EMA Brinsupri</a></div>
+  <p>Økende forverrelser, symptomer eller fall i lungefunksjon skal utløse full revurdering. ERS 2025 gjengir BTS sin tilnærming og kaller den RAPID. Evidensen er ekspertbasert.<span class="kref">[1]</span></p>
+  <div class="algo">
+    <div class="trinn"><div class="tnum">R</div><div class="tboks"><h3>Gjenkjenn og henvis</h3>Vedvarende symptomforverring, flere eller verre forverrelser eller innleggelser, fallende lungefunksjon, forverring på bildediagnostikk og betydelig redusert livskvalitet. Henvis til eller rådfør deg med bronkiektasispesialist.</div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">A</div><div class="tboks"><h3>Vurder</h3>Anamnese og undersøkelse, etterlevelse av slimmobilisering og medisiner, ny eller forverret komorbiditet, nye behandlingsbare trekk, gjennomgang av slimmobilisering hos erfaren fysioterapeut.</div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">P</div><div class="tboks"><h3>Utfør</h3>HRCT thorax, sputumkultur for bakterier, sopp og mykobakterier, bronkoskopi hvis sputum ikke kan skaffes eller svar er uklare, ny årsaksutredning (for eksempel ABPA), full lungefunksjonsvurdering.</div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">I</div><div class="tboks"><h3>Igangsett</h3>Antibiotika ved infeksjon, eradikasjon av <em>P. aeruginosa</em> ved indikasjon, målrettet behandling av NTM eller soppinfeksjon, sykdomsspesifikk behandling av nyoppdaget årsak, oppdatert slimmobilisering og trening, og nye langtidsbehandlinger når retningslinjene tilsier det.</div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">D</div><div class="tboks"><h3>Håndter komplikasjoner</h3>
+      <ul>
+        <li><strong>Undervekt:</strong> ernæringsfysiolog og kosttilskudd</li>
+        <li><strong>Hemoptyse:</strong> bronkial arterieembolisering eller reseksjon i utvalgte tilfeller etter tverrfaglig vurdering med erfaren thoraxkirurg</li>
+        <li><strong>Vedvarende infeksjon uten effekt av antibiotika:</strong> utvidet bildediagnostikk</li>
+        <li><strong>Respirasjonssvikt:</strong> oksygen, NIV og vurdering for lungetransplantasjon<span class="kref">[1]</span></li>
+      </ul></div></div>
+  </div>
+  <ul>
+    <li>Lungereseksjon kan vurderes hos nøye utvalgte pasienter med lokalisert sykdom der symptomene ikke kontrolleres av optimal medisinsk behandling.<span class="kref">[1]</span> DLS: kirurgi brukes sjelden, primært ved helt lokalisert sykdom.<span class="kref">[6]</span></li>
+    <li><strong>Tidlig henvisning til lungetransplantasjon</strong> er viktig ved progredierende sykdom tross optimal behandling, for eksempel raskt fallende FEV₁, FEV₁ &lt; 30 % av forventet og/eller PaCO₂ &gt; 50 mmHg.<span class="kref">[1]</span></li>
+  </ul>
+
+  <h3>Nytt: DPP-1-hemmer (brensocatib)</h3>
+  <div class="info">
+    ERS 2025 omtaler DPP-1-hemming som en antiinflammatorisk behandling mot nøytrofil inflammasjon. Fase 3-studien (N Engl J Med 2025) viste færre forverrelser og mindre fall i lungefunksjon hos pasienter med ≥ 2 forverrelser siste år. Retningslinjen ga ingen anbefaling fordi preparatet ikke var godkjent, og planlegger oppdatering i 2026.<span class="kref">[1]</span> Brinsupri (brensocatib) 25 mg tabletter fikk EU-godkjenning 18. november 2025 for ikke-CF bronkiektasi hos pasienter fra 12 år med ≥ 2 forverrelser siste 12 måneder.<span class="kref">[7]</span> Norsk status (metodevurdering, refusjon) er ikke kontrollert, og plasseringen i behandlingsalgoritmen er ikke avklart.
+  </div>
+</section>
+
+<section id="oppfolging">
+  <h2>Oppfølging</h2>
+  <div class="kilderad"><strong>Kilder:</strong> [1] <a href="https://doi.org/10.1183/13993003.01126-2025" target="_blank" rel="noopener">Chalmers, ERS 2025</a> &nbsp;·&nbsp; [2] <a href="https://www.legeforeningen.no/foreningsledd/fagmed/norsk-forening-for-lungemedisin/fag/retningslinjer/kvalitetsutvalget/" target="_blank" rel="noopener">NFL Kvalitetsutvalg: BTS bronkiektasier</a> &nbsp;·&nbsp; [6] <a href="https://lungemedicin.dk/bronkiektasier/" target="_blank" rel="noopener">DLS 2021</a></div>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">Prinsipp</div>
+      <ul>
+        <li>Risikovurdering, årsak, komorbiditet og behandlingsbare trekk vurderes ved hvert besøk<span class="kref">[1]</span></li>
+        <li>DLS understreker at det ikke finnes evidensbaserte oppfølgingsprogrammer, og at forslagene er veiledende<span class="kref">[6]</span></li>
+        <li>QOL-B og BHQ kan brukes til å vurdere kontrollbehov<span class="kref">[6]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-grønn">
+      <div class="kort-tittel">Uten profylaktisk antibiotika (DLS)</div>
+      <ul>
+        <li>Årlig kontroll med CRP, leukocytter og sputumdyrkning med resistens</li>
+        <li>Bildediagnostikk er ikke nødvendigvis indisert</li>
+        <li>Ved symptomer: CRP, leukocytter, sputumdyrkning og røntgen thorax<span class="kref">[6]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">Med profylaktisk antibiotika (DLS)</div>
+      <ul>
+        <li>Hyppigere, individuelt tilpasset kontroll med spirometri, CRP, leukocytter og sputumdyrkning</li>
+        <li><strong>Makrolid:</strong> ALAT, LDH, ALP, amylase, Na⁺, K⁺, kreatinin, trombocytter og EKG. Audiologisk kontroll ved langtidsbruk</li>
+        <li><strong>Tobramycin/gentamicin:</strong> Hb, trombocytter, leukocytter med differensial, kreatinin, karbamid, ALAT, LDH og ALP<span class="kref">[6]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-lilla">
+      <div class="kort-tittel">Organisering (Ullevål)</div>
+      <ul>
+        <li>Pasienter med uttalt sykdom følges tverrfaglig med lege, sykepleier, fysioterapeut og sosionom</li>
+        <li>Oppfølging kan deles mellom spesialist- og primærhelsetjenesten, med rutinemessig årlig kontroll i spesialistavdeling</li>
+        <li>Pasientopplæring gjennom «bronkiektasiskole»<span class="kref">[2]</span></li>
+      </ul>
+    </div>
+  </div>
+  <p>DLS oppgir at prognosen forverres ved hyppige forverrelser, systemisk inflammasjon, fallende lungefunksjon og vedvarende kolonisering med <em>H. influenzae</em> eller <em>P. aeruginosa</em>.<span class="kref">[6]</span></p>
+</section>
+
+<section id="norsk">
+  <h2>Norske vurderinger og avvik mellom kildene</h2>
+  <div class="kilderad"><strong>Kilder:</strong> [1] <a href="https://doi.org/10.1183/13993003.01126-2025" target="_blank" rel="noopener">Chalmers, ERS 2025</a> &nbsp;·&nbsp; [2] <a href="https://www.legeforeningen.no/foreningsledd/fagmed/norsk-forening-for-lungemedisin/fag/retningslinjer/kvalitetsutvalget/" target="_blank" rel="noopener">NFL Kvalitetsutvalg: BTS bronkiektasier</a> &nbsp;·&nbsp; [3] <a href="https://www.legeforeningen.no/foreningsledd/fagmed/norsk-forening-for-lungemedisin/fag/retningslinjer/kvalitetsutvalget/" target="_blank" rel="noopener">NFL Kvalitetsutvalg: BTS makrolider</a> &nbsp;·&nbsp; [6] <a href="https://lungemedicin.dk/bronkiektasier/" target="_blank" rel="noopener">DLS 2021</a></div>
+
+  <div class="info">
+    <strong>NFL Kvalitetsutvalgets vurdering av BTS-retningslinjen for bronkiektasier (2019):</strong> Vurderingen bygger på uttalelser fra Pål Leyell Finstad (Ullevål) og Annette Kristiansen fra Kvalitetsutvalget. Utvalget vurderte BTS som omfattende og grundig, og anbefalte at NFL gir sin tilslutning. Dette skjedde i styremøtet 08.01.2020, med reservasjon om at retningslinjer er råd og ikke regler.<span class="kref">[2]</span> Retningslinjen har 66 anbefalinger, hvorav 39 er gradert D, og 92 ekspertråd (good practice points). Den omhandler ikke NTM eller CF.<span class="kref">[2]</span>
+  </div>
+  <div class="info">
+    <strong>NFL Kvalitetsutvalgets vurdering av BTS-retningslinjen for langtids makrolider (2020):</strong> Gunnar Reksten Husebø (Haukeland) og Audun Os (Ullevål) leverte en felles uttalelse. For bronkiektasi gir BTS en sterk anbefaling (kan tilbys) for å redusere forverrelser hos pasienter med økt forverrelsesfrekvens, og en betinget anbefaling (kan vurderes) for å bedre livskvalitet. Det tilrås sputumprøve før oppstart, og NTM er viktigste agens å utelukke. Kvalitetsutvalget sluttet seg til uttalelsen og understreket edruelighet ved forskrivning pga. resistens.<span class="kref">[3]</span> Evidens for astma og KOLS er svakere. Langtids makrolid ved astma bør som hovedregel ikke brukes, og ved KOLS er anbefalingen betinget. Ved organiserende pneumoni er evidensen for svak for en anbefaling.<span class="kref">[3]</span>
+  </div>
+
+  <h3>Hvor kildene er uenige</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Tema</th><th>ERS 2025</th><th>NFL: BTS 2019 / Ullevål</th><th>NFL: BTS makrolider 2020</th><th>DLS 2021</th></tr></thead>
+      <tbody>
+        <tr><td class="lm">Terskel for langtids antibiotika</td><td>Individuell risiko: ≥ 2 forverrelser, 1 + uttalte symptomer eller ≥ 1 alvorlig<span class="kref">[1]</span></td><td>BTS: vurder ved ≥ 3 forverrelser/år tross optimalisert behandling<span class="kref">[2]</span></td><td>Økt forverrelsesfrekvens<span class="kref">[3]</span></td><td>Ikke rutinemessig. Kan vurderes ved ≥ 3 forverrelser/år eller økt morbiditet<span class="kref">[6]</span></td></tr>
+        <tr><td class="lm">Makrolid uten <em>Pseudomonas</em></td><td>Klart førstevalg, sterk anbefaling<span class="kref">[1]</span></td><td>BTS: førstevalg (A). Ullevål: ikke førstevalg, vektlegger målrettet smalspektret behandling og ser risiko ved NTM-kolonisering<span class="kref">[2]</span></td><td>Sterk anbefaling (kan tilbys), men restriktivt<span class="kref">[3]</span></td><td>Azitromycin 250–500 mg mandag/onsdag/fredag hos utvalgte<span class="kref">[6]</span></td></tr>
+        <tr><td class="lm">Kronisk <em>Pseudomonas</em></td><td>Makrolid eller inhalasjonsantibiotika som førstevalg<span class="kref">[1]</span></td><td>Kolistin inhalasjon førstevalg (B). Makrolid kan legges til ved hyppige forverrelser tross monoterapi (D)<span class="kref">[2]</span></td><td>Ikke spesifikt omtalt</td><td>Inhalasjonsantibiotika, begrenset evidens<span class="kref">[6]</span></td></tr>
+        <tr><td class="lm">Rekombinant DNase</td><td>Betinget mot<span class="kref">[1]</span></td><td>Frarådes (A)<span class="kref">[2]</span></td><td>Ikke omtalt</td><td>Skal ikke brukes<span class="kref">[6]</span></td></tr>
+        <tr><td class="lm">Inhalasjonssteroid</td><td>Betinget mot uten astma/KOLS<span class="kref">[1]</span></td><td>Ikke rutinemessig<span class="kref">[2]</span></td><td>Ikke omtalt</td><td>Ved relevant komorbiditet eller IBD<span class="kref">[6]</span></td></tr>
+        <tr><td class="lm">Eradikasjon av <em>Pseudomonas</em></td><td>Betinget for, svært lav sikkerhet<span class="kref">[1]</span></td><td>Ciprofloxacin 2 uker + inhalert kolistin/tobramycin i 3 måneder. Ullevål starter begge samtidig<span class="kref">[2]</span></td><td>Ikke omtalt</td><td>14 dagers behandling, ingen evidens<span class="kref">[6]</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="obs">
+    <strong>Tidsforskjell:</strong> Begge NFL-vurderingene er eldre enn ERS 2025, og Ullevåls kommentarer er fra før den sterke anbefalingen for makrolider uavhengig av <em>Pseudomonas</em>. Det ligger ingen NFL-vurdering av ERS 2025 i materialet jeg har brukt. DLS-retningslinjen er fra 2021 og oppgitt gyldig til 2024.<span class="kref">[6]</span> Kontroller om nyere versjoner finnes. Norsk tradisjon for restriktiv antibiotikabruk gjelder fortsatt som utgangspunkt.<span class="kref">[3]</span>
+  </div>
+</section>
+
+<section id="kilder">
+  <h2>Kilder</h2>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">[1] ERS 2025</div>
+      Chalmers JD, Haworth CS, Flume P m.fl. European Respiratory Society clinical practice guideline for the management of adult bronchiectasis. <em>Eur Respir J</em> 2025;66:2501126.<br>
+      <a href="https://doi.org/10.1183/13993003.01126-2025" target="_blank" rel="noopener">→ doi</a>
+    </div>
+    <div class="kort kt-grønn">
+      <div class="kort-tittel">[2] NFL Kvalitetsutvalg: BTS bronkiektasier</div>
+      Vurdering av British Thoracic Society Guideline for bronchiectasis in adults 2019. Kvalitetsutvalget i Norsk forening for lungemedisin, møtedato 25.11.2019, tilsluttet av NFL-styret 08.01.2020.<br>
+      <a href="https://www.legeforeningen.no/foreningsledd/fagmed/norsk-forening-for-lungemedisin/fag/retningslinjer/kvalitetsutvalget/" target="_blank" rel="noopener">→ Kvalitetsutvalget (oversikt)</a>
+    </div>
+    <div class="kort kt-grønn">
+      <div class="kort-tittel">[3] NFL Kvalitetsutvalg: BTS makrolider</div>
+      Vurdering av British Thoracic Society guideline for the use of longterm macrolides in adults with respiratory disease. Uttalelse fra G. R. Husebø og A. Os.<br>
+      <a href="https://www.legeforeningen.no/foreningsledd/fagmed/norsk-forening-for-lungemedisin/fag/retningslinjer/kvalitetsutvalget/" target="_blank" rel="noopener">→ Kvalitetsutvalget (oversikt)</a>
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">[4] BTS 2019</div>
+      Hill AT, Sullivan AL, Chalmers JD m.fl. British Thoracic Society Guideline for bronchiectasis in adults. <em>Thorax</em> 2019;74(Suppl 1):1–69.<br>
+      <a href="https://thorax.bmj.com/content/74/Suppl_1/1" target="_blank" rel="noopener">→ Thorax</a>
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">[5] BTS makrolider 2020</div>
+      Smith D, Du Rand I, Addy CL m.fl. British Thoracic Society guideline for the use of long-term macrolides in adults with respiratory disease. <em>Thorax</em> 2020;75:370–404.<br>
+      <a href="https://thorax.bmj.com/content/75/5/370" target="_blank" rel="noopener">→ Thorax</a>
+    </div>
+    <div class="kort kt-lilla">
+      <div class="kort-tittel">[6] DLS 2021</div>
+      Vestergaard C, Bonnesen B m.fl. Bronkiektasi (ikke-CF). Dansk Lungemedicinsk Selskab. Revisjon 20.09.2021, publisert 15.11.2021, oppgitt gyldig til 2024.<br>
+      <a href="https://lungemedicin.dk/bronkiektasier/" target="_blank" rel="noopener">→ lungemedicin.dk</a>
+    </div>
+    <div class="kort kt-rød">
+      <div class="kort-tittel">[7] EMA: Brinsupri</div>
+      Europeisk offentlig vurderingsrapport og produktinformasjon for brensocatib (Brinsupri). Markedsføringstillatelse 18.11.2025.<br>
+      <a href="https://www.ema.europa.eu/en/medicines/human/EPAR/brinsupri" target="_blank" rel="noopener">→ EMA</a>
+    </div>
+  </div>
+  <div class="obs" style="margin-top:1rem">
+    <strong>Merk:</strong> [4] og [5] er lest gjennom NFL Kvalitetsutvalgets gjengivelse og ERS 2025, ikke i fulltekst. ERS 2025 er lest i fulltekst. Siden er et arbeidsnotat og skal kontrolleres mot primærkildene. Klinisk skjønn og MDT er avgjørende.
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Utarbeidet ved Lungemedisinsk avdeling, St. Olavs hospital, Trondheim &nbsp;|&nbsp;
+  Basert på ERS 2025 · NFL Kvalitetsutvalg · DLS 2021 &nbsp;|&nbsp; Desember 2026<br>
+  <a href="https://doi.org/10.1183/13993003.01126-2025">ERS 2025</a> &nbsp;|&nbsp;
+  <a href="https://lungemedicin.dk/bronkiektasier/">DLS 2021</a> &nbsp;|&nbsp;
+  <a href="../">← Lungeinfeksjoner</a>
+</footer>
+</body>
+</html>
